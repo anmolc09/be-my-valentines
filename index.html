@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Be My Valentine?</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    .font-pacifico {
+      font-family: 'Pacifico', cursive;
+    }
+    
+    .font-quicksand {
+      font-family: 'Quicksand', sans-serif;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    
+    @keyframes pulse-heart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1) rotate(180deg); }
+    }
+    
+    @keyframes confetti-fall {
+      0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    
+    @keyframes bounce-in {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+    
+    .float-animation {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .pulse-heart {
+      animation: pulse-heart 1s ease-in-out infinite;
+    }
+    
+    .bounce-in {
+      animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+    }
+    
+    .wiggle {
+      animation: wiggle 0.3s ease-in-out infinite;
+    }
+    
+    .no-btn {
+      transition: all 0.1s ease-out;
+    }
+    
+    .heart-bg {
+      position: absolute;
+      font-size: 24px;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+    
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      animation: confetti-fall 3s linear forwards;
+    }
+    
+    .sparkle {
+      position: absolute;
+      font-size: 20px;
+      animation: sparkle 1.5s ease-in-out infinite;
+    }
+    
+    #content-box {
+      overflow: hidden;
+      position: relative;
+    }
+    
+    #no-btn {
+      position: absolute !important;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-quicksand overflow-auto">
+  <div id="app" class="w-full h-full relative overflow-hidden"><!-- Question Screen -->
+   <div id="question-screen" class="w-full h-full flex flex-col items-center justify-center p-8 relative" style="background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fbcfe8 100%);"><!-- Floating Hearts Background -->
+    <div id="hearts-bg" class="absolute inset-0 overflow-hidden pointer-events-none"></div><!-- Main Content White Box -->
+    <div id="content-box" class="relative z-10 bg-white rounded-3xl shadow-2xl p-12 max-w-lg w-full mx-auto"><!-- Cute Bear/Character -->
+     <div class="text-8xl mb-6 float-animation text-center">
+      🧸
+     </div><!-- Heart -->
+     <div class="text-6xl pulse-heart mb-8 text-center">
+      💖
+     </div><!-- Question -->
+     <h1 id="main-question" class="font-pacifico text-4xl md:text-5xl text-pink-600 mb-12 drop-shadow-lg text-center">Will you be my Valentine?</h1><!-- Buttons Container -->
+     <div class="flex flex-col sm:flex-row gap-6 items-center justify-center relative min-h-32"><!-- Yes Button --> <button id="yes-btn" class="px-12 py-4 bg-gradient-to-r from-pink-500 to-rose-500 text-white text-2xl font-bold rounded-full shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-300 hover:from-pink-600 hover:to-rose-600"> Yes! 💕 </button> <!-- No Button --> <button id="no-btn" class="no-btn px-12 py-4 bg-gray-300 text-gray-600 text-2xl font-bold rounded-full shadow-md hover:bg-gray-400 transition-colors"> No 😢 </button>
+     </div><!-- Playful Message -->
+     <p id="escape-message" class="mt-8 text-pink-400 text-lg italic opacity-0 transition-opacity duration-300 text-center h-8">Hehe, you can't click that! 😜</p>
+    </div>
+   </div><!-- Success Screen -->
+   <div id="success-screen" class="w-full h-full flex-col items-center justify-center p-8 relative hidden" style="background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 30%, #f9a8d4 70%, #f472b6 100%);"><!-- Confetti Container -->
+    <div id="confetti-container" class="fixed inset-0 pointer-events-none overflow-hidden"></div><!-- Success Content -->
+    <div class="relative z-10 text-center max-w-2xl mx-auto"><!-- Big Heart -->
+     <div class="text-9xl pulse-heart mb-6 bounce-in">
+      💝
+     </div><!-- Title -->
+     <h1 id="success-title" class="font-pacifico text-5xl md:text-7xl text-white mb-6 drop-shadow-lg bounce-in">Yayy! 💕</h1><!-- Message -->
+     <p id="success-message" class="text-2xl md:text-3xl text-white font-semibold mb-8 bounce-in" style="animation-delay: 0.4s;">You are mine now... FOREVER! 💖</p><!-- Romantic Messages -->
+     <div class="space-y-4 bounce-in" style="animation-delay: 0.6s;">
+      <p class="text-xl text-pink-100">No take-backs! 🔒</p>
+      <p class="text-xl text-pink-100">I promise to love you endlessly 💫</p>
+      <p class="text-xl text-pink-100">You just made me the happiest person! 🥰</p>
+     </div><!-- Cute Characters -->
+     <div class="flex justify-center gap-4 mt-10 bounce-in" style="animation-delay: 0.8s;"><span class="text-6xl float-animation">🐻</span> <span class="text-6xl pulse-heart">❤️</span> <span class="text-6xl float-animation" style="animation-delay: 0.5s;">🐰</span>
+     </div><!-- Sparkles -->
+     <div class="absolute inset-0 pointer-events-none"><span class="sparkle" style="top: 10%; left: 10%;">✨</span> <span class="sparkle" style="top: 20%; right: 15%; animation-delay: 0.3s;">💫</span> <span class="sparkle" style="bottom: 30%; left: 20%; animation-delay: 0.6s;">⭐</span> <span class="sparkle" style="bottom: 20%; right: 10%; animation-delay: 0.9s;">✨</span> <span class="sparkle" style="top: 40%; left: 5%; animation-delay: 1.2s;">💕</span>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      main_question: "Will you be my Valentine?",
+      success_title: "Yayy! 💕",
+      success_message: "You are mine now... FOREVER! 💖",
+      background_color: "#fdf2f8",
+      primary_color: "#ec4899",
+      text_color: "#be185d",
+      button_color: "#f472b6",
+      accent_color: "#ffffff"
+    };
+    
+    let config = { ...defaultConfig };
+    
+    // DOM Elements
+    const questionScreen = document.getElementById('question-screen');
+    const successScreen = document.getElementById('success-screen');
+    const yesBtn = document.getElementById('yes-btn');
+    const noBtn = document.getElementById('no-btn');
+    const escapeMessage = document.getElementById('escape-message');
+    const heartsBg = document.getElementById('hearts-bg');
+    const confettiContainer = document.getElementById('confetti-container');
+    const contentBox = document.getElementById('content-box');
+    
+    let escapeCount = 0;
+    let messageTimeout = null;
+    const funnyMessages = [
+      "Hehe, you can't click that! 😜",
+      "Nice try! But NO isn't an option! 💝",
+      "The button is shy! 🙈",
+      "Oops! It ran away! 🏃‍♀️",
+      "Come on, just say YES! 🥺",
+      "I won't give up that easily! 💪",
+      "That button has commitment issues! 😂",
+      "Stop chasing the wrong button! 💕",
+      "You're making this fun! 😂💕",
+      "Keep trying, I believe in you! 🎉",
+      "The button loves to play hide and seek! 🙈",
+      "This is getting ridiculous! 😄💖"
+    ];
+    
+    // Create floating hearts background
+    function createFloatingHearts() {
+      const hearts = ['💕', '💖', '💗', '💓', '💝', '❤️', '🩷', '💘'];
+      heartsBg.innerHTML = '';
+      
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'heart-bg';
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.top = Math.random() * 100 + '%';
+        heart.style.animationDelay = Math.random() * 3 + 's';
+        heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+        heartsBg.appendChild(heart);
+      }
+    }
+    
+    // Make No button escape within the white box
+    function escapeNoButton(e) {
+      const boxRect = contentBox.getBoundingClientRect();
+      
+      // Fixed button dimensions
+      const btnWidth = 140;
+      const btnHeight = 55;
+      const padding = 20;
+      
+      // Calculate safe bounds ensuring button stays well within box
+      const maxX = boxRect.width - btnWidth - padding;
+      const maxY = boxRect.height - btnHeight - padding;
+      const minX = padding;
+      const minY = padding;
+      
+      // Generate random position within safe bounds
+      let newX = Math.random() * (maxX - minX) + minX;
+      let newY = Math.random() * (maxY - minY) + minY;
+      
+      // Get mouse position relative to box
+      const mouseX = e.clientX - boxRect.left;
+      const mouseY = e.clientY - boxRect.top;
+      
+      // Move button away from mouse if too close
+      const distX = Math.abs(newX - mouseX);
+      const distY = Math.abs(newY - mouseY);
+      
+      if (distX < 150 || distY < 150) {
+        // Push away from mouse
+        if (mouseX > boxRect.width / 2) {
+          newX = minX + Math.random() * 50;
+        } else {
+          newX = maxX - Math.random() * 50;
+        }
+        
+        if (mouseY > boxRect.height / 2) {
+          newY = minY + Math.random() * 50;
+        } else {
+          newY = maxY - Math.random() * 50;
+        }
+      }
+      
+      // Final clamp to ensure button is always visible
+      newX = Math.max(minX, Math.min(newX, maxX));
+      newY = Math.max(minY, Math.min(newY, maxY));
+      
+      // Apply new position
+      noBtn.style.left = newX + 'px';
+      noBtn.style.top = newY + 'px';
+      noBtn.style.visibility = 'visible';
+      noBtn.style.display = 'block';
+      
+      // Wiggle animation
+      noBtn.classList.remove('wiggle');
+      void noBtn.offsetWidth;
+      noBtn.classList.add('wiggle');
+      setTimeout(() => noBtn.classList.remove('wiggle'), 300);
+      
+      // Show funny message
+      escapeCount++;
+      
+      // Clear previous timeout
+      if (messageTimeout) {
+        clearTimeout(messageTimeout);
+      }
+      
+      escapeMessage.style.opacity = '0';
+      
+      // Show new message after a brief delay
+      setTimeout(() => {
+        escapeMessage.textContent = funnyMessages[escapeCount % funnyMessages.length];
+        escapeMessage.style.opacity = '1';
+        
+        // Hide message after 2.5 seconds
+        messageTimeout = setTimeout(() => {
+          escapeMessage.style.opacity = '0';
+        }, 2500);
+      }, 100);
+      
+      // Grow Yes button after attempts
+      if (escapeCount > 3) {
+        const scale = 1 + (escapeCount - 3) * 0.1;
+        yesBtn.style.transform = `scale(${Math.min(scale, 1.5)})`;
+      }
+    }
+    
+    // Create confetti
+    function createConfetti() {
+      const colors = ['#f472b6', '#ec4899', '#db2777', '#be185d', '#fda4af', '#fb7185', '#f43f5e'];
+      const shapes = ['●', '■', '♥', '★', '◆'];
+      
+      for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.fontSize = (Math.random() * 15 + 10) + 'px';
+          confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+          confettiContainer.appendChild(confetti);
+          
+          setTimeout(() => confetti.remove(), 4000);
+        }, i * 50);
+      }
+    }
+    
+    // Show success screen
+    function showSuccess() {
+      questionScreen.classList.add('hidden');
+      successScreen.classList.remove('hidden');
+      successScreen.style.display = 'flex';
+      createConfetti();
+      
+      // Keep creating confetti
+      setInterval(createConfetti, 3000);
+    }
+    
+    // Event Listeners
+    noBtn.addEventListener('mouseenter', escapeNoButton);
+    noBtn.addEventListener('touchstart', escapeNoButton);
+    noBtn.addEventListener('mouseover', escapeNoButton);
+    
+    yesBtn.addEventListener('click', showSuccess);
+    
+    // Initialize
+    createFloatingHearts();
+    
+    // Element SDK Integration
+    async function onConfigChange(cfg) {
+      document.getElementById('main-question').textContent = cfg.main_question || defaultConfig.main_question;
+      document.getElementById('success-title').textContent = cfg.success_title || defaultConfig.success_title;
+      document.getElementById('success-message').textContent = cfg.success_message || defaultConfig.success_message;
+      
+      // Apply colors
+      const bgColor = cfg.background_color || defaultConfig.background_color;
+      const primaryColor = cfg.primary_color || defaultConfig.primary_color;
+      const textColor = cfg.text_color || defaultConfig.text_color;
+      const buttonColor = cfg.button_color || defaultConfig.button_color;
+      const accentColor = cfg.accent_color || defaultConfig.accent_color;
+      
+      questionScreen.style.background = `linear-gradient(135deg, ${bgColor} 0%, ${buttonColor}33 50%, ${buttonColor}66 100%)`;
+      successScreen.style.background = `linear-gradient(135deg, ${bgColor} 0%, ${buttonColor}66 30%, ${primaryColor} 70%, ${primaryColor}ee 100%)`;
+      
+      document.getElementById('main-question').style.color = textColor;
+      yesBtn.style.background = `linear-gradient(to right, ${primaryColor}, ${buttonColor})`;
+      yesBtn.style.color = accentColor;
+    }
+    
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (v) => { cfg.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+          },
+          {
+            get: () => cfg.button_color || defaultConfig.button_color,
+            set: (v) => { cfg.button_color = v; window.elementSdk.setConfig({ button_color: v }); }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (v) => { cfg.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+          },
+          {
+            get: () => cfg.primary_color || defaultConfig.primary_color,
+            set: (v) => { cfg.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }
+          },
+          {
+            get: () => cfg.accent_color || defaultConfig.accent_color,
+            set: (v) => { cfg.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+    
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ["main_question", cfg.main_question || defaultConfig.main_question],
+        ["success_title", cfg.success_title || defaultConfig.success_title],
+        ["success_message", cfg.success_message || defaultConfig.success_message]
+      ]);
+    }
+    
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+      config = window.elementSdk.config || defaultConfig;
+      onConfigChange(config);
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c826832236fa734',t:'MTc3MDEyNjcyOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
